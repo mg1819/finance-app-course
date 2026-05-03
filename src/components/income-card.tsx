@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createIncome, deleteIncome } from "@/app/actions/income";
-import { formatCurrency, formatDate } from "@/lib/money";
+import { formatCurrency, formatDate, todayLocalISO } from "@/lib/money";
 
 type Row = {
   id: string;
@@ -79,7 +79,7 @@ export function IncomeCard({ rows }: { rows: Row[] }) {
             <Input
               name="date"
               type="date"
-              defaultValue={new Date().toISOString().slice(0, 10)}
+              defaultValue={todayLocalISO()}
               required
             />
           </div>

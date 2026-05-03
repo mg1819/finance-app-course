@@ -6,7 +6,12 @@
       "Bash(npm view *)",
       "Bash(npx prisma *)",
       "Bash(npx tsc *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(git commit -q -m ' *)",
+      "Bash(git config *)",
+      "Bash(grep -E \"\\\\.env|\\\\.db$\")",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
     ]
   }
 }

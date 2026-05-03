@@ -23,6 +23,7 @@ import {
   type ExpenseType,
 } from "@/lib/categories";
 import { createExpense, updateExpense } from "@/app/actions/expenses";
+import { todayLocalISO } from "@/lib/money";
 
 type Initial = {
   id: string;
@@ -53,9 +54,7 @@ export function ExpenseFormDialog({ initial }: { initial?: Initial }) {
     });
   }
 
-  const dateValue = initial
-    ? new Date(initial.date).toISOString().slice(0, 10)
-    : new Date().toISOString().slice(0, 10);
+  const dateValue = initial ? todayLocalISO(new Date(initial.date)) : todayLocalISO();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

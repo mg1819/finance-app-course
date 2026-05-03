@@ -4,24 +4,26 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { EXPENSE_CATEGORIES, EXPENSE_TYPES } from "@/lib/categories";
+import { parseLocalDate } from "@/lib/money";
 
 const ExpenseSchema = z.object({
   name: z.string().min(1, "Name is required").max(80),
   amount: z.coerce.number().positive("Amount must be > 0"),
   category: z.enum(EXPENSE_CATEGORIES),
   type: z.enum(EXPENSE_TYPES),
-  date: z.coerce.date(),
+  date: z.date(),
 });
 
 export type ExpenseInput = z.infer<typeof ExpenseSchema>;
 
 function parseFromForm(form: FormData) {
+  const rawDate = form.get("date");
   return ExpenseSchema.parse({
     name: form.get("name"),
     amount: form.get("amount"),
     category: form.get("category"),
     type: form.get("type"),
-    date: form.get("date") || new Date(),
+    date: rawDate ? parseLocalDate(rawDate) : new Date(),
   });
 }
 
